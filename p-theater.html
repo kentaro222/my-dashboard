@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard</title>
-<meta name="generator" content="Dashboard Builder 2.1">
+<title>P-Board</title>
+<meta name="generator" content="Dashboard Builder 3.0">
 <meta name="theme-color" content="#0a0d12">
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -21,11 +21,19 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}
 .top{display:flex;justify-content:space-between;align-items:center}.weather{color:var(--muted);font-size:14px}
 .icon,.btn{border:1px solid var(--border);background:rgba(255,255,255,.055);border-radius:12px;padding:9px 11px;color:inherit}.icon{width:42px;height:42px}
 .hero{text-align:center;padding:34px 0 26px}.date{color:var(--muted);font-size:13px;letter-spacing:.15em}.clock{font-size:clamp(72px,13vw,150px);font-weight:200;letter-spacing:-.055em;font-variant-numeric:tabular-nums;line-height:.95;margin-top:10px}
+.hero.no-clock{padding-top:12px}.hero.no-clock .searchw{margin-top:12px}[hidden]{display:none!important}
 .searchw{max-width:720px;margin:28px auto 0}.search{width:100%;height:58px;border-radius:17px;border:1px solid var(--border);background:rgba(255,255,255,.07);color:white;outline:0;padding:0 18px}
 .layout{margin-top:28px}.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(20px);box-shadow:0 18px 60px rgba(0,0,0,.28)}
 .links{padding:22px}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.title h2{font-size:14px;margin:0}.title span{font-size:11px;color:var(--muted)}
 .cat+ .cat{margin-top:22px}.catlabel{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
-.link{min-height:48px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.045);color:white;text-decoration:none;display:flex;align-items:center;gap:10px;border:1px solid transparent;transition:.2s ease}.link:hover{background:rgba(255,255,255,.085);transform:translateY(-1px)}.link.highlighted{background:color-mix(in srgb,var(--hl) 18%,rgba(255,255,255,.045));border-color:color-mix(in srgb,var(--hl) 48%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--hl) 12%,transparent) inset,0 10px 28px color-mix(in srgb,var(--hl) 14%,transparent)}.link.highlighted .dot{background:var(--hl);box-shadow:0 0 14px color-mix(in srgb,var(--hl) 65%,transparent)}.link{overflow-wrap:anywhere;min-width:0}.dot{flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.link{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-width:0;height:max(var(--height),1.45em);padding:0 min(var(--pad),8%);
+  font-size:var(--fs);line-height:1.2;text-align:center;white-space:nowrap;
+  text-decoration:none;border:1px solid transparent;transition:transform .15s;
+}
+.link-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.link-icon{flex:none;max-width:35%;overflow:hidden;object-fit:contain}
 .secret-export{
   position:fixed;
   right:10px;
@@ -55,20 +63,51 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}
   .app{width:min(100% - 22px,720px)}
   .secret-export{right:7px;bottom:7px;width:24px;height:24px}
 }
+body{--face:rgba(255,255,255,.055);--tile:13px;--fs:16px;--gap:10px;--pad:12px;--height:48px}
+body[data-theme=Minimal]{background:#141414;--panel:#141414;--muted:#bbb}
+body[data-theme=Glass]{background:linear-gradient(145deg,#204663,#37305e 50%,#125250);--panel:#ffffff12;--face:#ffffff14}
+body[data-theme=Terminal]{font-family:monospace;background:#06140c;--text:#9effbb;--muted:#75c993;--panel:#071b13;--face:#11331c}
+body[data-theme=Light]{background:#edf2f8;--text:#182a45;--muted:#52647a;--panel:#ffffffed;--face:#f1f5fb;--border:#d4dfef}
+body[data-theme=Light] .card{box-shadow:0 12px 32px #26395412}
+body[data-theme=Light] .search{background:#fff;color:#182a45}
+body[data-theme=Light] .search::placeholder{color:#576580}
+body[data-theme=Light] .clock,body[data-theme=Light] .date,body[data-theme=Light] .weather{text-shadow:0 0 9px #fff}
+body[data-density=compact]{--gap:5px;--pad:6px;--height:32px}
+body[data-density=compact] .hero{padding:10px 0}
+body[data-density=compact] .clock{font-size:clamp(40px,8vw,88px)}
+body[data-density=compact] .layout,body[data-density=compact] .searchw,body[data-density=compact] .cat+.cat{margin-top:12px}
+body[data-density=compact] .links{padding:14px}
+body[data-density=roomy]{--gap:16px;--pad:17px;--height:60px}
+body .link,body .search{color:var(--text);background:var(--face);border-radius:var(--tile)}
+body .link:hover{transform:translateY(-2px);border-color:var(--accent)}
+body .link.highlighted{border-color:color-mix(in srgb,var(--hl) 48%,transparent);background:color-mix(in srgb,var(--hl) 23%,var(--face))}
+body .grid{gap:var(--gap);grid-template-columns:var(--cols)}
+body .clock{font-size:clamp(38px,11vw,144px)}
+.searchw{position:relative;z-index:2}
+#results{position:absolute;top:100%;width:100%;background:var(--panel);backdrop-filter:blur(28px);border-radius:14px;padding:8px;box-shadow:0 15px 40px #0004;text-align:left}
+#results a{display:block;color:var(--text);border-radius:8px;text-decoration:none;padding:8px;overflow-wrap:anywhere}
+#results a.active,#results a:hover{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+.search:focus-visible,[data-edit]:focus-visible{outline:2px solid var(--accent)}
+[data-preview="1"] .secret-export{display:none}
+[data-edit]{cursor:pointer}
+[data-edit]:hover,.drop{outline:2px dashed var(--accent);outline-offset:2px}
+.catlabel{overflow-wrap:anywhere;min-height:16px}
+@media(max-width:600px){body .grid{grid-template-columns:var(--mobile)}.links{padding:12px}}
+
 </style>
 </head>
-<body>
+<body data-preview="0">
 <main class="app">
 <div class="top"><div id="weather" class="weather" role="status">Weather...</div></div>
-<section class="hero"><div id="date" class="date"></div><div id="clock" class="clock">00:00</div><form id="searchForm" class="searchw"><input id="search" class="search" aria-label="ウェブ検索" placeholder="Search the web..." autocomplete="off"></form></section>
+<section class="hero"><div id="date" class="date"></div><div id="clock" class="clock">00:00</div><form id="searchForm" class="searchw"><input id="search" class="search" aria-label="ウェブ検索" placeholder="リンク・ウェブを検索" autocomplete="off"><div id="results" hidden></div></form></section>
 <section class="layout">
 <div class="card links"><div class="title"><h2>Shortcuts</h2><span id="count"></span></div><div id="links"></div></div>
 </section>
 </main>
 
-<button id="secretExport" class="secret-export" type="button" title="Export index.html" aria-label="Export index.html">↓</button>
+<button id="secretExport" class="secret-export" type="button" title="HTMLを保存" aria-label="HTMLを保存">↓</button>
 
-<script id="dashboard-config" type="application/json">{"clock":{"locale":"ja-JP","showSeconds":true,"hour12":false},"weather":{"label":"Tokyo","latitude":35.6598,"longitude":139.7024},"search":{"engine":"https://www.google.com/search?q="},"builder":{"outputFilename":"index.html"},"linkGroups":[{"name":"Daily","links":[{"label":"ChatGPT","url":"https://chatgpt.com/","highlight":true,"highlightColor":"#ffffff"},{"label":"Keep","url":"https://keep.google.com/","highlight":true,"highlightColor":"#ffff00"},{"label":"GitHub","url":"https://github.com/","highlight":false,"highlightColor":"#9ecbff"},{"label":"Drive","url":"https://drive.google.com/","highlight":false,"highlightColor":"#9ecbff"},{"label":"Weather","url":"https://kentaro222.github.io/today-tomorrow-weather/","highlight":true,"highlightColor":"#2dd4bf"}]},{"name":"Work","links":[{"label":"Stage Tools","url":"https://kentaro222.github.io/Stage-Tools/","highlight":false,"highlightColor":"#00ff00"},{"label":"Time Tools","url":"https://kentaro222.github.io/Stage-Time-Toolkit/","highlight":false,"highlightColor":"#4ade80"},{"label":"機構シミュ","url":"https://kentaro222.github.io/stage-machinery-simulator/","highlight":false,"highlightColor":"#9ecbff"},{"label":"機構ライト","url":"https://kentaro222.github.io/stage-machinery-simulator/lite/","highlight":false,"highlightColor":"#00ff00"},{"label":"申送作成","url":"https://kentaro222.github.io/Handover-File-Creation-Tool/","highlight":false,"highlightColor":"#9ecbff"},{"label":"文書作成","url":"https://kentaro222.github.io/document-editor/","highlight":false,"highlightColor":"#9ecbff"}]},{"name":"Tools","links":[{"label":"翻訳","url":"https://translate.google.com/","highlight":false,"highlightColor":"#9ecbff"},{"label":"QR Code","url":"https://kentaro222.github.io/qr-code-generation-and-saver/","highlight":false,"highlightColor":"#9ecbff"},{"label":"Pixel Viewer","url":"https://kentaro222.github.io/pixlet/pixel-viewer/","highlight":false,"highlightColor":"#9ecbff"}]},{"name":"LIFE STYLE","links":[{"label":"PIXEL LENORMAND","url":"https://kentaro222.github.io/pixel-lenormand/","highlight":true,"highlightColor":"#4ade80"},{"label":"PIXEL ARCANA","url":"https://kentaro222.github.io/pixel-arcana/","highlight":true,"highlightColor":"#60a5fa"},{"label":"CHILL WALK","url":"https://kentaro222.github.io/chill-walk-synthwave/","highlight":false,"highlightColor":"#9ecbff"}]},{"name":"Games","links":[{"label":"LCD JUMP","url":"https://kentaro222.github.io/lcd-jump/","highlight":true,"highlightColor":"#ffffff"}]}],"appVersion":"2.1","schemaVersion":2}</script>
+<script id="dashboard-config" type="application/json">{"title":"P-Board","clock":{"locale":"ja-JP","showSeconds":true,"hour12":false,"visible":true},"weather":{"label":"渋谷","latitude":35.6589,"longitude":139.70665,"visible":true},"search":{"engine":"https://www.google.com/search?q="},"builder":{"outputFilename":"p-theater.html","outputFilenameSafe":"p-theater.html"},"linkGroups":[{"list":false,"name":"Daily","links":[{"icon":"","pin":false,"label":"ChatGPT","url":"https://chatgpt.com/","highlight":true,"highlightColor":"#ffffff"},{"icon":"","pin":false,"label":"Keep","url":"https://keep.google.com/","highlight":true,"highlightColor":"#ffff00"},{"icon":"","pin":false,"label":"GitHub","url":"https://github.com/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"Drive","url":"https://drive.google.com/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"Weather","url":"https://kentaro222.github.io/today-tomorrow-weather/","highlight":true,"highlightColor":"#2dd4bf"}]},{"list":false,"name":"Work","links":[{"icon":"","pin":false,"label":"Stage Tools","url":"https://kentaro222.github.io/Stage-Tools/","highlight":true,"highlightColor":"#ffa600"},{"icon":"","pin":false,"label":"Time Tools","url":"https://kentaro222.github.io/Stage-Time-Toolkit/","highlight":true,"highlightColor":"#4ade80"},{"icon":"","pin":false,"label":"機構シミュ","url":"https://kentaro222.github.io/stage-machinery-simulator/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"機構ライト","url":"https://kentaro222.github.io/stage-machinery-simulator/lite/","highlight":false,"highlightColor":"#00ff00"},{"icon":"","pin":false,"label":"申送作成","url":"https://kentaro222.github.io/Handover-File-Creation-Tool/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"文書作成","url":"https://kentaro222.github.io/document-editor/","highlight":false,"highlightColor":"#9ecbff"}]},{"list":false,"name":"Tools","links":[{"icon":"","pin":false,"label":"翻訳","url":"https://translate.google.com/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"QR Code","url":"https://kentaro222.github.io/qr-code-generation-and-saver/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"PDF黒塗り","url":"https://kentaro222.github.io/tools/pdf-blackout/","highlight":false,"highlightColor":"#9ecbff"},{"icon":"","pin":false,"label":"Pixel Viewer","url":"https://kentaro222.github.io/pixlet/pixel-viewer/","highlight":false,"highlightColor":"#9ecbff"}]},{"list":false,"name":"LIFE STYLE","links":[{"icon":"","pin":false,"label":"CHILL WALK","url":"https://kentaro222.github.io/chill-walk-synthwave/","highlight":true,"highlightColor":"#c084fc"},{"icon":"","pin":false,"label":"PIXEL LENORMAND","url":"https://kentaro222.github.io/pixel-lenormand/","highlight":true,"highlightColor":"#4ade80"},{"icon":"","pin":false,"label":"PIXEL ARCANA","url":"https://kentaro222.github.io/pixel-arcana/","highlight":true,"highlightColor":"#60a5fa"}]},{"list":false,"name":"Games","links":[{"icon":"","pin":false,"label":"LCD JUMP","url":"https://kentaro222.github.io/lcd-jump/","highlight":true,"highlightColor":"#ffffff"}]}],"design":{"theme":"Minimal","density":"標準","radius":13,"size":16,"columns":0,"mobile":0,"accent":"#9ecbff","bg":"#111827","custom":false,"icons":false,"auto":false,"image":""},"appVersion":"3.0","schemaVersion":3}</script>
 
 <script>
 (function dashboardRuntime(){
@@ -78,54 +117,189 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}
   const safeUrl=value=>{try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch(_){return null}};
   function clock(){const n=new Date();try{$('date').textContent=n.toLocaleDateString(CONFIG.clock.locale,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('clock').textContent=n.toLocaleTimeString(CONFIG.clock.locale,{hour:'2-digit',minute:'2-digit',second:CONFIG.clock.showSeconds?'2-digit':undefined,hour12:CONFIG.clock.hour12})}catch(_){$('clock').textContent=n.toLocaleTimeString()}}
   function wicon(code){if(code===0)return '☀';if(code<=3)return '⛅';if(code===45||code===48)return '🌫';if((code>=71&&code<=77)||code===85||code===86)return '❄';if(code>=95)return '⛈';if(code>=80&&code<=82)return '🌦';return '🌧'}
+  let forecast=null;
+  function showWeather(){
+    const w=CONFIG.weather;
+    if(!w.visible||!Number.isFinite(w.latitude)||!Number.isFinite(w.longitude)){
+      $('weather').textContent=editing?'＋ 天気を設定':'';
+      return;
+    }
+    $('weather').textContent=[w.label,forecast||'取得中…'].filter(Boolean).join('  ');
+  }
   async function weather(force=false){
-    const w=CONFIG.weather,key=JSON.stringify(w);
-    if(!force&&key===weatherKey)return;
+    const w=CONFIG.weather,key=JSON.stringify([w.visible,w.latitude,w.longitude]);
+    if(!force&&key===weatherKey){showWeather();return}
     weatherKey=key;weatherLast=Date.now();weatherController?.abort();weatherController=new AbortController();
     const serial=++weatherSerial,controller=weatherController;
-    if(!Number.isFinite(w.latitude)||!Number.isFinite(w.longitude)){$('weather').textContent='';return}
-    $('weather').textContent=w.label+' · Loading weather...';
+    forecast=null;
+    showWeather();
+    if(!w.visible||!Number.isFinite(w.latitude)||!Number.isFinite(w.longitude))return;
     const timeout=setTimeout(()=>controller.abort(),12000);
     try{
       const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+w.latitude+'&longitude='+w.longitude+'&current=temperature_2m,weather_code&timezone=auto',{signal:controller.signal});
       if(!r.ok)throw new Error('HTTP '+r.status);
       const d=await r.json();if(!d.current||!Number.isFinite(d.current.temperature_2m)||!Number.isFinite(d.current.weather_code))throw new Error('Invalid weather');
-      if(serial===weatherSerial)$('weather').textContent=wicon(d.current.weather_code)+'  '+w.label+'  '+Math.round(d.current.temperature_2m)+'°C';
-    }catch(e){if(serial===weatherSerial)$('weather').textContent=w.label+' · Weather unavailable（15分後に再試行）'}finally{clearTimeout(timeout)}
+      if(serial===weatherSerial){forecast=wicon(d.current.weather_code)+'  '+Math.round(d.current.temperature_2m)+'°C';showWeather()}
+    }catch(e){if(serial===weatherSerial){forecast='天気を取得できません（15分後に再試行）';showWeather()}}finally{clearTimeout(timeout)}
+  }
+  const preview=document.body.dataset.preview==='1'&&parent!==window;
+  const send=(type,fields={})=>{if(preview)parent.postMessage({type,...fields},'*')};
+  let editing=preview,drag=null;
+  const scheme=matchMedia('(prefers-color-scheme: light)');
+  function theme(){
+    const d=CONFIG.design,b=document.body;
+    b.dataset.theme=d.auto&&scheme.matches?'Light':d.theme;
+    b.dataset.density=d.density==='コンパクト'||d.theme==='Compact'&&d.density==='標準'?'compact':d.density==='ゆったり'?'roomy':'normal';
+    const cols=n=>n?'repeat('+n+',minmax(0,1fr))':'repeat(auto-fit,minmax(min(100%,128px),1fr))';
+    for(const [key,v] of Object.entries({accent:d.accent,tile:d.radius+'px',fs:d.size+'px',cols:cols(d.columns),mobile:cols(d.mobile)}))b.style.setProperty('--'+key,v);
+    b.style.backgroundColor=d.custom?d.bg:'';
+    const url=safeUrl(d.image);
+    b.style.backgroundImage=url?.startsWith('https:')?'url("'+url.replaceAll('"','%22')+'")':d.custom?'none':'';
+    if(url){b.style.backgroundSize='cover';b.style.backgroundAttachment='fixed'}
+  }
+  scheme.addEventListener('change',theme);
+  function editable(el,fn){
+    el.onclick=editing?e=>{e.preventDefault();fn()}:null;
+    el.onkeydown=editing?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}:null;
+    el.toggleAttribute('data-edit',editing);
+    if(editing)el.tabIndex=0;else el.removeAttribute('tabindex');
+  }
+  function drop(el,to,index){
+    el.ondragover=e=>{if(drag){e.preventDefault();el.classList.add('drop')}};
+    el.ondragleave=()=>el.classList.remove('drop');
+    el.ondrop=e=>{
+      e.preventDefault();el.classList.remove('drop');
+      if(drag)send('move',{...drag,to,index});
+      drag=null;
+    };
   }
   function renderLinks(){
-    const key=JSON.stringify(CONFIG.linkGroups);if(key===linksKey)return;linksKey=key;
-    const fragment=document.createDocumentFragment();let count=0;
-    for(const g of CONFIG.linkGroups){
-      const section=document.createElement('section');section.className='cat';
-      const title=document.createElement('div');title.className='catlabel';title.textContent=g.name;
+    const key=JSON.stringify([CONFIG.linkGroups,CONFIG.design.icons,editing]);
+    if(key===linksKey)return;
+    linksKey=key;
+    const groups=CONFIG.linkGroups,all=groups.flatMap((group,g)=>group.links.map((x,i)=>({x,g,i})));
+    const fragment=document.createDocumentFragment();
+    function section(name,items,g){
+      const box=document.createElement('section');box.className='cat';
+      const title=document.createElement('div');title.className='catlabel';title.textContent=name||'無題';
       const grid=document.createElement('div');grid.className='grid';
-      for(const x of g.links){const url=safeUrl(x.url),a=document.createElement(url?'a':'span');a.className='link'+(x.highlight?' highlighted':'');
-        if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}else{a.title='URLを編集してください';a.setAttribute('aria-disabled','true')}
-        if(x.highlight&&/^#[0-9a-f]{6}$/i.test(x.highlightColor||''))a.style.setProperty('--hl',x.highlightColor);
-        const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');a.append(dot,document.createTextNode(x.label));grid.append(a);count++;
+      if(groups[g]?.list)grid.style.gridTemplateColumns='1fr';
+      if(editing&&g!==undefined){
+        editable(title,()=>send('select',{g}));drop(title,g,items.length);
       }
-      section.append(title,grid);fragment.append(section);
+      for(const item of items){
+        const {x,i}=item,url=safeUrl(x.url),a=document.createElement(url&&!editing?'a':'span');
+        a.className='link'+(x.highlight?' highlighted':'');
+        if(url&&!editing){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+        if(editing){
+          editable(a,()=>send('select',{g:item.g,i}));
+          if(g!==undefined){
+            a.draggable=true;
+            a.ondragstart=e=>{drag={g,i};e.dataTransfer.setData('text/plain',String(i))};
+            a.ondragend=()=>{drag=null;document.querySelectorAll('.drop').forEach(el=>el.classList.remove('drop'))};
+            drop(a,g,i);
+          }
+        }
+        if(x.highlight)a.style.setProperty('--hl',x.highlightColor);
+        const label=document.createElement('span');
+        label.className='link-label';
+        label.textContent=x.label||'無題';
+        a.title=label.textContent;
+        if(x.icon){
+          const icon=document.createElement('span');
+          icon.className='link-icon';
+          icon.textContent=x.icon;
+          a.append(icon);
+        }else if(CONFIG.design.icons&&url){
+          const img=document.createElement('img');img.width=img.height=17;img.alt='';img.loading='lazy';
+          img.referrerPolicy='no-referrer';img.className='link-icon';img.onerror=()=>img.remove();
+          img.src=new URL('/favicon.ico',url).href;a.append(img);
+        }
+        a.append(label);grid.append(a);
+      }
+      if(editing&&g!==undefined){
+        const plus=document.createElement('button');plus.className='btn';plus.textContent='＋ リンク';
+        plus.onclick=()=>send('add',{g});drop(plus,g,items.length);grid.append(plus);
+      }
+      box.append(title,grid);fragment.append(box);
     }
-    $('links').replaceChildren(fragment);$('count').textContent=count+' links';
+    const pins=all.filter(item=>item.x.pin);
+    if(pins.length)section('★ お気に入り',pins);
+    groups.forEach((group,g)=>section(group.name,group.links.map((x,i)=>({x,i,g})),g));
+    if(editing&&!groups.length){
+      const b=document.createElement('button');b.className='btn';b.textContent='＋ 最初のリンクを追加';
+      b.onclick=()=>send('add',{g:0});fragment.append(b);
+    }
+    $('links').replaceChildren(fragment);$('count').textContent=all.length+' links';
   }
-  function apply(c){CONFIG=c;$('dashboard-config').textContent=JSON.stringify(CONFIG).replace(/</g,'\\u003c');clock();renderLinks();weather()}
-  $('searchForm').onsubmit=e=>{e.preventDefault();const q=$('search').value.trim();if(q&&safeUrl(CONFIG.search.engine))window.open(CONFIG.search.engine+encodeURIComponent(q),'_blank','noopener,noreferrer')};
+  const input=$('search'),results=$('results');
+  let selected=-1;
+  function hide(){results.hidden=true;results.replaceChildren();selected=-1}
+  function suggest(){
+    hide();
+    const q=input.value.trim().toLowerCase();if(!q||editing)return;
+    const matches=CONFIG.linkGroups.flatMap(g=>g.links).filter(x=>safeUrl(x.url)&&(x.label+' '+x.url).toLowerCase().includes(q)).slice(0,6);
+    for(const x of matches){
+      const a=document.createElement('a');a.href=x.url;a.rel='noopener noreferrer';a.target='_blank';
+      a.textContent=x.label+' · '+new URL(x.url).hostname;results.append(a);
+    }
+    if(!matches.length)return;
+    results.hidden=false;selected=0;results.firstChild.className='active';
+    const web=document.createElement('a');web.textContent='ウェブを検索 ↗';
+    web.target='_blank';web.rel='noopener noreferrer';
+    if(safeUrl(CONFIG.search.engine)){web.href=CONFIG.search.engine+encodeURIComponent(input.value.trim());results.append(web)}
+  }
+  input.oninput=suggest;
+  document.addEventListener('keydown',e=>{
+    if(editing||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='/'&&e.target!==input){e.preventDefault();input.focus();return}
+    if(e.key==='Escape'){hide();input.blur()}
+    if(e.target!==input||results.hidden||!['ArrowDown','ArrowUp'].includes(e.key))return;
+    e.preventDefault();const n=results.children.length;
+    selected=(selected+(e.key==='ArrowDown'?1:-1)+n)%n;
+    [...results.children].forEach((a,i)=>a.classList.toggle('active',i===selected));
+  });
+  document.addEventListener('click',e=>{if(e.target!==input)hide()});
+  $('searchForm').onsubmit=e=>{
+    e.preventDefault();if(editing)return;
+    const q=input.value.trim();
+    if(selected>=0)results.children[selected].click();
+    else if(q&&safeUrl(CONFIG.search.engine))window.open(CONFIG.search.engine+encodeURIComponent(q),'_blank','noopener,noreferrer');
+    hide();
+  };
+  function apply(c){
+    CONFIG=c;document.title=c.title||'Dashboard';
+    $('weather').hidden=!c.weather.visible;
+    $('date').hidden=$('clock').hidden=!c.clock.visible;
+    document.querySelector('.hero').classList.toggle('no-clock',!c.clock.visible);
+    input.readOnly=editing;
+    for(const [id,key] of [['clock','clock.visible'],['date','clock.locale'],['weather','weather.label'],['search','search.engine']]){
+      editable($(id),()=>send('widget',{key}));
+    }
+    hide();theme();clock();renderLinks();weather();showWeather();
+  }
+  if(preview){
+    $('secretExport').disabled=true;
+    window.addEventListener('message',e=>{
+      if(e.source===parent&&e.data?.type==='update'){editing=e.data.editing;apply(e.data.config)}
+    });
+    send('ready');
+  }
+  apply(CONFIG);
+  setInterval(clock,1000);
+  setInterval(()=>{if(document.visibilityState==='visible')weather(true)},900000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-weatherLast>15*60*1000)weather(true)});
   $('secretExport').onclick=()=>{
     try{
       const page=document.documentElement.cloneNode(true);
       page.querySelector('#dashboard-config').textContent=JSON.stringify(CONFIG).replace(/</g,'\\u003c');
-      page.querySelector('#links').replaceChildren();page.querySelector('#count').textContent='';
+      page.querySelector('#results').replaceChildren();page.querySelector('#links').replaceChildren();page.querySelector('#count').textContent='';
       page.querySelector('#weather').textContent='Weather...';page.querySelector('#date').textContent='';page.querySelector('#clock').textContent='00:00';
       const search=page.querySelector('#search');search.value='';search.removeAttribute('value');
       const blob=new Blob(['<!DOCTYPE html>\n'+page.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-      a.href=url;a.download='index.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1000);
+      a.href=url;a.download=CONFIG.builder.outputFilenameSafe||'index.html';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1000);
     }catch(e){alert('index.html を出力できませんでした。')}
   };
-  window.addEventListener('message',e=>{if(window.parent!==window&&e.source===window.parent&&e.data?.type==='dashboard-update'&&e.data.config)apply(e.data.config)});
-  apply(CONFIG);setInterval(clock,1000);setInterval(()=>{if(document.visibilityState==='visible')weather(true)},15*60*1000);
-  if(window.parent!==window)window.parent.postMessage({type:'dashboard-ready'},'*');
 })();
 </script>
 </body>
